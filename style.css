@@ -675,3 +675,48 @@ header {
     font-size: 0.9rem;
   }
 }
+
+/* =========================
+   SHORT SCREENS
+   (1366x768, notebooks, etc)
+========================= */
+
+@media (max-height: 820px) and (min-width: 769px) {
+  header {
+    padding: 18px 20px;
+  }
+
+  .hero-content {
+    gap: 12px;
+  }
+
+  .hero-copy p {
+    font-size: 0.82rem;
+
+    letter-spacing: 1.5px;
+  }
+
+  .hero-video-container {
+    width: min(1120px, 90vw);
+
+    aspect-ratio: 16 / 7.4;
+
+    max-height: 48vh;
+
+    border-radius: 28px;
+  }
+
+  .hero-video {
+    transform: scale(1.04);
+  }
+
+  .hero-buttons {
+    margin-top: 4px;
+  }
+
+  .cta-button {
+    padding: 14px 26px;
+
+    font-size: 0.95rem;
+  }
+}
