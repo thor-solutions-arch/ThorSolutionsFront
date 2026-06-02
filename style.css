@@ -1,0 +1,677 @@
+/* =========================
+   ROOT
+========================= */
+
+:root {
+  --bg: #06070b;
+  --glass: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #3b82f6;
+  --text: #ffffff;
+}
+
+/* =========================
+   HERO COPY
+========================= */
+
+.hero-copy {
+  margin-bottom: 40px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  align-items: center;
+}
+
+.hero-copy p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+
+  color: rgba(255, 255, 255, 0.78);
+
+  letter-spacing: 1px;
+
+  font-weight: 300;
+
+  text-transform: uppercase;
+}
+
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   BODY / BACKGROUND
+========================= */
+
+body {
+  font-family: "Inter", sans-serif;
+
+  color: var(--text);
+
+  overflow-x: hidden;
+
+  position: relative;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(59, 130, 246, 0.25),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(96, 165, 250, 0.18),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(37, 99, 235, 0.22),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #050816 0%, #0a1020 35%, #05070f 100%);
+
+  background-attachment: fixed;
+}
+
+/* =========================
+   CINEMATIC NOISE
+========================= */
+
+body::after {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  background-image: url("https://www.transparenttextures.com/patterns/noise.png");
+
+  opacity: 0.03;
+
+  pointer-events: none;
+
+  z-index: -9;
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+body::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 10, 0.2),
+    rgba(5, 5, 10, 0.45)
+  );
+
+  z-index: -14;
+
+  pointer-events: none;
+}
+
+/* =========================
+   BLOBS
+========================= */
+
+.blob {
+  position: fixed;
+
+  width: 600px;
+  height: 600px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.18) 0%,
+    rgba(59, 130, 246, 0.08) 35%,
+    transparent 70%
+  );
+
+  filter: blur(90px);
+
+  z-index: -11;
+
+  pointer-events: none;
+
+  animation: blobFloat 18s ease-in-out infinite;
+}
+
+#blob1 {
+  top: -10%;
+  left: -10%;
+}
+
+#blob2 {
+  bottom: -10%;
+  right: -10%;
+}
+
+@keyframes blobFloat {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  25% {
+    transform: translate(40px, -20px) scale(1.05);
+  }
+
+  50% {
+    transform: translate(-30px, 30px) scale(0.95);
+  }
+
+  75% {
+    transform: translate(20px, 40px) scale(1.02);
+  }
+
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+/* =========================
+   HERO
+========================= */
+
+header {
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 24px 20px;
+
+  overflow: hidden;
+}
+
+.hero-content {
+  width: 100%;
+
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  animation: fadeUp 1s ease;
+}
+
+/* =========================
+   TAG
+========================= */
+
+.tag {
+  display: inline-block;
+
+  margin-bottom: 22px;
+
+  padding: 8px 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  font-size: 0.8rem;
+
+  letter-spacing: 2px;
+
+  color: #d0d8ff;
+}
+
+/* =========================
+   HERO VIDEO
+========================= */
+
+.hero-video-container {
+  width: min(1280px, 94vw);
+
+  aspect-ratio: 16 / 8.8;
+
+  border-radius: 34px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  background: rgba(255, 255, 255, 0.02);
+
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, 0.55),
+    0 0 120px rgba(59, 130, 246, 0.18);
+
+  position: relative;
+}
+
+.hero-video-container::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(to top, rgba(5, 10, 20, 0.25), transparent 40%);
+
+  pointer-events: none;
+}
+
+.hero-video {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: center center;
+
+  display: block;
+
+  opacity: 0.99;
+
+  transform: scale(1.06);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 8px;
+}
+
+/* =========================
+   CTA
+========================= */
+
+.cta-button {
+  padding: 16px 30px;
+
+  border-radius: 18px;
+
+  text-decoration: none;
+
+  color: white;
+
+  font-weight: 700;
+
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.25);
+}
+
+.cta-button:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.4);
+}
+
+/* =========================
+   PRICING SECTION
+========================= */
+
+.pricing-section {
+  padding: 70px 18px 100px;
+
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 28px;
+
+  scroll-margin-top: 20px;
+}
+
+/* =========================
+   PLANS HEADER
+========================= */
+
+.plans-header {
+  flex-basis: 100%;
+
+  text-align: center;
+
+  margin-bottom: 30px;
+}
+
+.plans-header h2 {
+  font-size: clamp(2.3rem, 5vw, 5rem);
+
+  line-height: 0.95;
+
+  font-weight: 900;
+
+  margin-bottom: 18px;
+
+  background: linear-gradient(to bottom, #ffffff, #9ec5ff);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.plans-header p {
+  max-width: 650px;
+
+  margin: auto;
+
+  color: #b0b0b8;
+
+  font-size: 1.05rem;
+
+  line-height: 1.6;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+  width: 100%;
+  max-width: 340px;
+
+  padding: 30px;
+
+  border-radius: 26px;
+
+  background: var(--glass);
+
+  border: 1px solid var(--border);
+
+  backdrop-filter: blur(18px);
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+
+  position: relative;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 620px;
+}
+
+.card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent);
+
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.015);
+
+  border-color: rgba(59, 130, 246, 0.45);
+
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================
+   FEATURED
+========================= */
+
+.card.featured {
+  border: 1px solid rgba(59, 130, 246, 0.4);
+
+  box-shadow: 0 0 50px rgba(59, 130, 246, 0.12);
+}
+
+.card.featured::after {
+  content: "RECOMENDADO";
+
+  position: absolute;
+
+  top: 18px;
+  right: -35px;
+
+  transform: rotate(45deg);
+
+  background: #2563eb;
+
+  padding: 8px 40px;
+
+  font-size: 0.65rem;
+
+  font-weight: 700;
+}
+
+/* =========================
+   CARD TEXT
+========================= */
+
+.card h3 {
+  font-size: 1.7rem;
+
+  margin-bottom: 16px;
+}
+
+.price {
+  font-size: 2.5rem;
+
+  font-weight: 800;
+
+  margin-bottom: 22px;
+
+  color: #ffffff;
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.card ul {
+  list-style: none;
+
+  margin-bottom: 28px;
+
+  flex-grow: 1;
+}
+
+.card ul li {
+  margin-bottom: 12px;
+
+  color: #d4d4d8;
+
+  line-height: 1.45;
+
+  font-size: 0.95rem;
+}
+
+.card ul li::before {
+  content: "✦ ";
+
+  color: #60a5fa;
+}
+
+/* =========================
+   BUTTON PLAN
+========================= */
+
+.btn-plan {
+  display: block;
+
+  text-align: center;
+
+  padding: 14px;
+
+  border-radius: 16px;
+
+  text-decoration: none;
+
+  color: white;
+
+  border: 1px solid rgba(59, 130, 246, 0.4);
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+
+  margin-top: auto;
+}
+
+.btn-plan:hover {
+  background: rgba(59, 130, 246, 0.2);
+
+  transform: translateY(-3px);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  header {
+    padding: 18px 14px;
+  }
+
+  .hero-content {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    animation: fadeUp 1s ease;
+  }
+  .hero-copy {
+    margin-bottom: 4px;
+  }
+
+  .hero-copy p {
+    font-size: 0.82rem;
+
+    letter-spacing: 1.5px;
+
+    line-height: 1.5;
+  }
+
+  .hero-video-container {
+    width: 100%;
+
+    aspect-ratio: 16 / 10;
+
+    max-height: 46vh;
+
+    border-radius: 24px;
+  }
+
+  .hero-video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center top;
+
+    display: block;
+
+    border-radius: 24px;
+
+    opacity: 0.99;
+
+    transform: scale(1.28);
+  }
+  .cta-button {
+    width: 100%;
+
+    max-width: 320px;
+
+    padding: 15px 20px;
+  }
+
+  .plans-header {
+    margin-bottom: 20px;
+  }
+
+  .plans-header h2 {
+    font-size: 2.2rem;
+  }
+
+  .pricing-section {
+    padding-top: 45px;
+
+    gap: 20px;
+  }
+
+  .card {
+    max-width: 100%;
+
+    padding: 24px;
+
+    min-height: unset;
+  }
+
+  .card h3 {
+    font-size: 1.5rem;
+  }
+
+  .price {
+    font-size: 2.1rem;
+  }
+
+  .card ul li {
+    font-size: 0.9rem;
+  }
+}

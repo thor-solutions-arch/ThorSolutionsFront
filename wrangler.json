@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "delgam",
+  "compatibility_date": "2026-02-16",
+  "main": "script.js",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  }
+}
