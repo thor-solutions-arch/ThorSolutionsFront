@@ -334,8 +334,7 @@ h1 {
   text-align: center;
 }
 
-.section-heading h2,
-.process-copy h2 {
+.section-heading h2 {
   font-size: clamp(2rem, 3.4vw, 3.45rem);
   line-height: 1.04;
 }
@@ -383,42 +382,65 @@ h1 {
 .process-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
+  gap: 18px;
   list-style: none;
-  margin-top: 38px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  margin-top: 42px;
+  position: relative;
+}
+
+.process-list::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(67, 211, 158, 0.72), rgba(79, 140, 255, 0.72), transparent);
 }
 
 .process-list li {
-  min-height: 190px;
-  padding: 26px 24px;
+  position: relative;
+  min-height: 230px;
+  padding: 0 14px;
   border: 0;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0;
   background: transparent;
   backdrop-filter: none;
+  text-align: left;
 }
 
-.process-list span {
-  display: block;
-  font-size: 1.08rem;
-  font-weight: 850;
-  margin-bottom: 12px;
+.process-step {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid rgba(67, 211, 158, 0.38);
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, rgba(67, 211, 158, 0.18), rgba(79, 140, 255, 0.12)),
+    #0d1118;
+  color: #cffff0;
+  font-size: 0.82rem;
+  font-weight: 900;
+  margin-bottom: 26px;
+  position: relative;
+  z-index: 1;
 }
 
-.process-list span::before {
-  content: "";
-  display: block;
-  width: 38px;
-  height: 3px;
-  margin-bottom: 20px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--green), var(--blue));
+.process-content {
+  display: grid;
+  gap: 10px;
 }
 
-.process-list li:last-child {
-  border-right: 0;
+.process-content h3 {
+  font-size: clamp(1rem, 1.6vw, 1.22rem);
+  line-height: 1.2;
+}
+
+.process-content p {
+  max-width: 26ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.58;
 }
 
 .pricing-section {
@@ -440,6 +462,15 @@ h1 {
   font-size: clamp(1.85rem, 3vw, 3.15rem);
 }
 
+.plans-lead {
+  max-width: 620px;
+  margin-inline: auto;
+  color: #d8fbe9;
+  font-size: clamp(0.9rem, 1.25vw, 1.02rem);
+  font-weight: 650;
+  line-height: 1.55;
+}
+
 .plans-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -457,7 +488,7 @@ h1 {
   flex-direction: column;
   min-height: 0;
   border-radius: 8px;
-  padding: clamp(20px, 2.1vw, 24px);
+  padding: 54px clamp(20px, 2.1vw, 24px) clamp(20px, 2.1vw, 24px);
 }
 
 .card.featured {
@@ -468,8 +499,9 @@ h1 {
 }
 
 .badge {
-  align-self: flex-start;
-  margin-bottom: 12px;
+  position: absolute;
+  top: 18px;
+  right: 18px;
   border-radius: 999px;
   background: rgba(67, 211, 158, 0.18);
   color: #b9ffe7;
@@ -553,15 +585,7 @@ h1 {
   }
 
   .process-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .process-list li:nth-child(2) {
-    border-right: 0;
-  }
-
-  .process-list li:nth-child(-n + 2) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 14px;
   }
 
   .pricing-section {
@@ -716,6 +740,11 @@ h1 {
     line-height: 1.06;
   }
 
+  .plans-lead {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
   .plans-grid {
     display: flex;
     gap: 12px;
@@ -791,8 +820,12 @@ h1 {
   .card {
     flex: 0 0 min(315px, calc(100vw - 42px));
     min-height: 0;
-    padding: 17px;
+    padding: 43px 17px 17px;
     scroll-snap-align: center;
+  }
+
+  .plans-grid .card {
+    transform: none;
   }
 
   .card h3 {
@@ -807,24 +840,25 @@ h1 {
 
   .plan-summary {
     margin-bottom: 10px;
-    font-size: 0.84rem;
-    line-height: 1.35;
+    font-size: 0.78rem;
+    line-height: 1.3;
   }
 
   .badge {
-    margin-bottom: 8px;
+    top: 14px;
+    right: 14px;
     font-size: 0.66rem;
     padding: 5px 8px;
   }
 
   .card ul {
-    gap: 5px;
-    margin-bottom: 12px;
+    gap: 4px;
+    margin-bottom: 10px;
   }
 
   .card li {
-    font-size: 0.76rem;
-    line-height: 1.25;
+    font-size: 0.71rem;
+    line-height: 1.2;
     padding-left: 16px;
   }
 
@@ -840,48 +874,61 @@ h1 {
   }
 
   .process-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 0;
-    border: 0;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 22px;
+    padding-left: 0;
+  }
+
+  .process-list::before {
+    top: 25px;
+    bottom: 25px;
+    left: 25px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, rgba(67, 211, 158, 0.78), rgba(79, 140, 255, 0.68), transparent);
   }
 
   .process-list li,
   .process-list li:nth-child(2),
   .process-list li:nth-child(-n + 2) {
-    min-height: 126px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 16px 13px;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 8px;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03)),
-      rgba(255, 255, 255, 0.045);
-    text-align: center;
+    min-height: auto;
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 0 0 24px;
+    border: 0;
+    background: transparent;
+    text-align: left;
   }
 
-  .process-list span {
-    margin-bottom: 7px;
-    font-size: 0.92rem;
-    line-height: 1.2;
+  .process-list li:last-child {
+    padding-bottom: 0;
   }
 
-  .process-list span::before {
-    margin-inline: auto;
-    width: 30px;
-    height: 2px;
-    margin-bottom: 12px;
+  .process-step {
+    width: 52px;
+    height: 52px;
+    margin: 0;
+    font-size: 0.78rem;
   }
 
-  .process-list p {
-    display: block;
-    max-width: 17ch;
+  .process-content {
+    gap: 6px;
+    padding-top: 2px;
+  }
+
+  .process-content h3 {
+    font-size: 1rem;
+  }
+
+  .process-content p {
+    max-width: none;
     color: rgba(214, 222, 235, 0.76);
-    font-size: 0.72rem;
-    line-height: 1.35;
+    font-size: 0.83rem;
+    line-height: 1.45;
   }
 
 }
@@ -930,7 +977,7 @@ h1 {
 
   .card {
     flex-basis: min(296px, calc(100vw - 34px));
-    padding: 15px;
+    padding: 41px 15px 15px;
   }
 
   .card li {
@@ -940,12 +987,23 @@ h1 {
   .process-list li,
   .process-list li:nth-child(2),
   .process-list li:nth-child(-n + 2) {
-    min-height: 122px;
-    padding-inline: 11px;
+    grid-template-columns: 46px 1fr;
+    gap: 12px;
+    padding-bottom: 22px;
   }
 
-  .process-list p {
-    font-size: 0.68rem;
+  .process-list::before {
+    left: 23px;
+  }
+
+  .process-step {
+    width: 46px;
+    height: 46px;
+    font-size: 0.72rem;
+  }
+
+  .process-content p {
+    font-size: 0.8rem;
   }
 }
 
@@ -964,15 +1022,92 @@ h1 {
   }
 
   .pricing-section .section-heading {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+  }
+
+  .process-section {
+    padding: 34px 0 24px;
+  }
+
+  .process-section .section-heading {
+    margin-bottom: 14px;
+  }
+
+  .process-section .section-heading h2 {
+    font-size: 1.42rem;
+  }
+
+  .process-list {
+    margin-top: 16px;
+  }
+
+  .process-list::before {
+    top: 21px;
+    bottom: 21px;
+    left: 21px;
+  }
+
+  .process-list li,
+  .process-list li:nth-child(2),
+  .process-list li:nth-child(-n + 2) {
+    grid-template-columns: 42px 1fr;
+    gap: 11px;
+    padding-bottom: 16px;
+  }
+
+  .process-step {
+    width: 42px;
+    height: 42px;
+  }
+
+  .process-content h3 {
+    font-size: 0.94rem;
+  }
+
+  .process-content p {
+    font-size: 0.76rem;
+    line-height: 1.36;
   }
 
   .pricing-section .section-heading h2 {
+    font-size: 1.32rem;
+  }
+
+  .plans-lead {
+    font-size: 0.66rem;
+    line-height: 1.25;
+  }
+
+  .plans-mobile-guide {
+    margin-bottom: 8px;
+  }
+
+  .card {
+    padding-top: 38px;
+    padding-bottom: 13px;
+  }
+
+  .card h3 {
+    font-size: 1.08rem;
+    margin-bottom: 6px;
+  }
+
+  .price {
     font-size: 1.48rem;
   }
 
+  .plan-summary {
+    margin-bottom: 8px;
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+
   .card ul {
-    gap: 4px;
+    gap: 3px;
+  }
+
+  .card li {
+    font-size: 0.68rem;
   }
 
   .btn-plan {
@@ -1023,7 +1158,7 @@ h1 {
   }
 
   .card {
-    padding: 16px;
+    padding: 42px 16px 16px;
   }
 
   .card h3 {
@@ -1032,7 +1167,8 @@ h1 {
   }
 
   .badge {
-    margin-bottom: 6px;
+    top: 12px;
+    right: 12px;
     font-size: 0.64rem;
     padding: 5px 8px;
   }
